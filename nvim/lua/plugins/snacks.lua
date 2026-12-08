@@ -26,6 +26,7 @@ return {
           explorer = {
             hidden = true,
             matcher = { fuzzy = true },
+            layout = { preset = "sidebar", preview = "main" },
           },
         },
       },

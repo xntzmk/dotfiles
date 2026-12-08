@@ -24,7 +24,7 @@ return {
     -- 交给 LazyVim 应用配色，避免启动时先加载再丢弃 tokyonight
     "LazyVim/LazyVim",
     opts = {
-      colorscheme = "github_light_default",
+      colorscheme = "github_light_tritanopia",
     },
   },
 }
