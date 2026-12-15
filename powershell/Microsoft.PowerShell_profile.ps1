@@ -1,7 +1,7 @@
 # zoxide 智能目录跳转
 Invoke-Expression (& { (zoxide init powershell | Out-String) })
 
-oh-my-posh init pwsh --config (Join-Path $PSScriptRoot 'github-light-default.omp.json') --eval | Invoke-Expression
+oh-my-posh init pwsh --config (Join-Path $PSScriptRoot 'catppuccin-mocha.omp.json') --eval | Invoke-Expression
 
 
 $smartTabHandler = {
@@ -28,13 +28,6 @@ Set-PSReadLineKeyHandler -Key Tab -ScriptBlock $smartTabHandler
 Set-Alias -Name d -Value nr
 Set-Alias -Name ql -Value qodercli
 Set-Alias -Name n -Value nvim
-
-# Ctrl+G 打开 lazygit
-Set-PSReadLineKeyHandler -Chord 'Ctrl+g' -ScriptBlock {
-  [Microsoft.PowerShell.PSConsoleReadLine]::RevertLine()
-  lazygit
-  [Microsoft.PowerShell.PSConsoleReadLine]::InvokePrompt()
-}
 
 # git: resolve branch for a commit sha (git log --all --source)
 function gn {
@@ -73,42 +66,42 @@ function gn {
 $env:YAZI_FILE_ONE = 'C:\Program Files\Git\usr\bin\file.exe'
 
 
-# GitHub Light Default (Primer)
-$githubSelection = $PSStyle.Foreground.FromRgb(0x1F2328) + $PSStyle.Background.FromRgb(0xADD6FF)
+# Catppuccin Mocha
+$mochaSelection = $PSStyle.Foreground.FromRgb(0xCDD6F4) + $PSStyle.Background.FromRgb(0x585B70)
 Set-PSReadLineOption -Colors @{
-  ContinuationPrompt     = '#57606A'
-  Emphasis               = '#0969DA'
-  Selection              = $githubSelection
-  InlinePrediction       = '#656D76'
-  ListPrediction         = '#6639BA'
-  ListPredictionSelected = $githubSelection
-  ListPredictionTooltip  = '#656D76'
-  Command                = '#0969DA'
-  Comment                = '#656D76'
-  Default                = '#1F2328'
-  Error                  = '#CF222E'
-  Keyword                = '#CF222E'
-  Member                 = '#6639BA'
-  Number                 = '#0550AE'
-  Operator               = '#1F2328'
-  Parameter              = '#6639BA'
-  String                 = '#0A3069'
-  Type                   = '#116329'
-  Variable               = '#953800'
+  ContinuationPrompt     = '#BAC2DE'
+  Emphasis               = '#89B4FA'
+  Selection              = $mochaSelection
+  InlinePrediction       = '#9399B2'
+  ListPrediction         = '#CBA6F7'
+  ListPredictionSelected = $mochaSelection
+  ListPredictionTooltip  = '#9399B2'
+  Command                = '#89B4FA'
+  Comment                = '#9399B2'
+  Default                = '#CDD6F4'
+  Error                  = '#F38BA8'
+  Keyword                = '#CBA6F7'
+  Member                 = '#94E2D5'
+  Number                 = '#FAB387'
+  Operator               = '#89DCEB'
+  Parameter              = '#B4BEFE'
+  String                 = '#A6E3A1'
+  Type                   = '#F9E2AF'
+  Variable               = '#F5C2E7'
 }
 
-$PSStyle.Formatting.Debug = $PSStyle.Foreground.FromRgb(0x0550AE)
-$PSStyle.Formatting.Error = $PSStyle.Foreground.FromRgb(0xCF222E)
-$PSStyle.Formatting.ErrorAccent = $PSStyle.Foreground.FromRgb(0x0969DA)
-$PSStyle.Formatting.FormatAccent = $PSStyle.Foreground.FromRgb(0x0969DA)
-$PSStyle.Formatting.TableHeader = $PSStyle.Foreground.FromRgb(0x57606A)
-$PSStyle.Formatting.Verbose = $PSStyle.Foreground.FromRgb(0x656D76)
-$PSStyle.Formatting.Warning = $PSStyle.Foreground.FromRgb(0x9A6700)
+$PSStyle.Formatting.Debug = $PSStyle.Foreground.FromRgb(0x89DCEB)
+$PSStyle.Formatting.Error = $PSStyle.Foreground.FromRgb(0xF38BA8)
+$PSStyle.Formatting.ErrorAccent = $PSStyle.Foreground.FromRgb(0x89B4FA)
+$PSStyle.Formatting.FormatAccent = $PSStyle.Foreground.FromRgb(0x89B4FA)
+$PSStyle.Formatting.TableHeader = $PSStyle.Foreground.FromRgb(0xBAC2DE)
+$PSStyle.Formatting.Verbose = $PSStyle.Foreground.FromRgb(0x9399B2)
+$PSStyle.Formatting.Warning = $PSStyle.Foreground.FromRgb(0xF9E2AF)
 $PSStyle.Formatting.CustomTableHeaderLabel = $PSStyle.Formatting.TableHeader + $PSStyle.Italic
 $PSStyle.Formatting.FeedbackName = $PSStyle.Formatting.Warning
-$PSStyle.Formatting.FeedbackText = $PSStyle.Foreground.FromRgb(0x656D76)
+$PSStyle.Formatting.FeedbackText = $PSStyle.Foreground.FromRgb(0x9399B2)
 $PSStyle.Formatting.FeedbackAction = $PSStyle.Formatting.ErrorAccent
 $PSStyle.FileInfo.Directory = $PSStyle.Formatting.ErrorAccent + $PSStyle.Bold
 $PSStyle.FileInfo.SymbolicLink = $PSStyle.Formatting.FormatAccent
-$PSStyle.FileInfo.Executable = $PSStyle.Foreground.FromRgb(0x1A7F37)
+$PSStyle.FileInfo.Executable = $PSStyle.Foreground.FromRgb(0xA6E3A1)
 $PSStyle.Progress.Style = $PSStyle.Formatting.ErrorAccent

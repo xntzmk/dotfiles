@@ -6,7 +6,7 @@ return {
       default_mappings = false,
       mappings = {
         i = {
-          j = { k = "<Esc>" },
+          j = { j = "<Esc>", k = "<Esc>" },
         },
       },
     },

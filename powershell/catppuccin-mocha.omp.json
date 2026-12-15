@@ -1,11 +1,11 @@
 {
   "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
   "palette": {
-    "os": "#656D76",
-    "session": "#0969DA",
-    "path": "#6639BA",
-    "git": "#1A7F37",
-    "closer": "#57606A"
+    "os": "#A6ADC8",
+    "session": "#89B4FA",
+    "path": "#CBA6F7",
+    "git": "#A6E3A1",
+    "closer": "#94E2D5"
   },
   "blocks": [
     {

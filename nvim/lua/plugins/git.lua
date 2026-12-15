@@ -9,19 +9,13 @@ return {
     },
   },
   {
-    "niekdomi/conflict.nvim",
-    event = "BufReadPre",
-    -- 主题自带的 DiffText/DiffAdd 背景太淡，冲突块用显眼色区分
-    opts = {
-      highlights = {
-        current = "ConflictOursBg",
-        incoming = "ConflictTheirsBg",
-      },
+    "ibhagwan/fzf-lua",
+    keys = {
+      { "<leader>gc", false },
+      { "<leader>gd", false },
+      { "<leader>gl", false },
+      { "<leader>gs", false },
+      { "<leader>gS", false },
     },
-    config = function(_, opts)
-      vim.api.nvim_set_hl(0, "ConflictOursBg", { bg = "#ddf4ff" })
-      vim.api.nvim_set_hl(0, "ConflictTheirsBg", { bg = "#ffd7d5" })
-      require("conflict").setup(opts)
-    end,
   },
 }
