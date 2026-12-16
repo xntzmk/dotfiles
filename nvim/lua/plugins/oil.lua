@@ -3,11 +3,23 @@ local function is_drive_root(bufnr)
   return vim.fn.has("win32") == 1 and vim.api.nvim_buf_get_name(bufnr):match("^oil:///%a/$") ~= nil
 end
 
+local parent = {
+  mode = "n",
+  desc = "Open parent directory",
+  callback = function()
+    if not is_drive_root(0) then
+      require("oil").open()
+    end
+  end,
+}
+
 return {
   {
     "stevearc/oil.nvim",
     cmd = "Oil",
     opts = {
+      delete_to_trash = true,
+      watch_for_changes = true,
       view_options = {
         show_hidden = true,
         is_always_hidden = function(name, bufnr)
@@ -15,16 +27,8 @@ return {
         end,
       },
       keymaps = {
-        ["-"] = {
-          mode = "n",
-          desc = "Open parent directory",
-          callback = function()
-            if is_drive_root(0) then
-              return
-            end
-            require("oil").open()
-          end,
-        },
+        ["-"] = parent,
+        ["<BS>"] = parent,
         ["q"] = "actions.close",
         ["<C-h>"] = false,
         ["<C-l>"] = false,
