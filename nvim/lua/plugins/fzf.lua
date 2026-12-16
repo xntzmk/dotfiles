@@ -13,7 +13,16 @@ end
 
 return {
   "ibhagwan/fzf-lua",
+  opts = function()
+    local fzf = require("fzf-lua")
+    local files = fzf.config.defaults.actions.files
+    files["alt-s"] = require("trouble.sources.fzf").actions.open
+    files["ctrl-t"] = fzf.actions.file_tabedit
+  end,
   keys = {
+    { "<leader>f?", "<cmd>FzfLua builtin<cr>", desc = "Fzf-lua Pickers" },
+    { "<C-p>", LazyVim.pick("files"), desc = "Find Files (Root Dir)" },
+    { "<C-p>", "<Esc><C-p>", mode = "i", remap = true, desc = "Find Files (Root Dir)" },
     { "<leader>sg", false },
     { "<leader>sR", false },
     { "<leader>sw", false },

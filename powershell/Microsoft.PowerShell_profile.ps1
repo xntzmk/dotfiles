@@ -1,6 +1,3 @@
-# zoxide 智能目录跳转
-Invoke-Expression (& { (zoxide init powershell | Out-String) })
-
 oh-my-posh init pwsh --config (Join-Path $PSScriptRoot 'catppuccin-mocha.omp.json') --eval | Invoke-Expression
 
 
@@ -105,3 +102,9 @@ $PSStyle.FileInfo.Directory = $PSStyle.Formatting.ErrorAccent + $PSStyle.Bold
 $PSStyle.FileInfo.SymbolicLink = $PSStyle.Formatting.FormatAccent
 $PSStyle.FileInfo.Executable = $PSStyle.Foreground.FromRgb(0xA6E3A1)
 $PSStyle.Progress.Style = $PSStyle.Formatting.ErrorAccent
+
+# Zoxide 最后包装 Oh My Posh 的 prompt。重载配置时，旧钩子可能已被替换。
+if ($function:prompt -notmatch '__zoxide_hook') {
+  $global:__zoxide_hooked = 0
+}
+Invoke-Expression (& { (zoxide init powershell | Out-String) })
