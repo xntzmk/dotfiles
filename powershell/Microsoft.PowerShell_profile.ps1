@@ -26,6 +26,12 @@ Set-Alias -Name d -Value nr
 Set-Alias -Name ql -Value qodercli
 Set-Alias -Name n -Value nvim
 
+# Ctrl+G 打开 LazyGit，退出后刷新提示符并保留当前输入。
+Set-PSReadLineKeyHandler -Chord 'Ctrl+g' -BriefDescription 'LazyGit' -ScriptBlock {
+  lazygit
+  [Microsoft.PowerShell.PSConsoleReadLine]::InvokePrompt()
+}
+
 # git: resolve branch for a commit sha (git log --all --source)
 function gn {
   if (-not $args) {

@@ -1,5 +1,13 @@
 return {
   {
+    "kdheepak/lazygit.nvim",
+    cmd = "LazyGit",
+    dependencies = { "nvim-lua/plenary.nvim" },
+    keys = {
+      { "<C-g>", "<cmd>LazyGit<cr>", desc = "LazyGit" },
+    },
+  },
+  {
     "lewis6991/gitsigns.nvim",
     opts = {
       current_line_blame = true,
