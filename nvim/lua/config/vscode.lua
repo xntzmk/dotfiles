@@ -67,6 +67,14 @@ vim.keymap.set("n", "<leader>/", function()
   resume_search = "editor.actions.findWithArgs"
   vscode.action("actions.find")
 end, { desc = "Find in Current File" })
+vim.keymap.set({ "n", "x" }, "<leader>sr", function()
+  resume_search = "editor.actions.findWithArgs"
+  vscode.action("editor.action.startFindReplaceAction")
+end, { desc = "Replace in Current File" })
+vim.keymap.set({ "n", "x" }, "<leader>sR", function()
+  resume_search = "workbench.view.search"
+  vscode.action("workbench.action.replaceInFiles")
+end, { desc = "Replace in Files" })
 vim.keymap.set("n", "<leader>fl", function()
   vscode.action(resume_search)
 end, { desc = "Resume Search" })

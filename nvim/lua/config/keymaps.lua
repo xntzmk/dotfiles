@@ -23,6 +23,8 @@ end
 if vim.g.vscode then
   require("config.vscode")
 else
+  vim.keymap.set("n", "<M-o>", "<leader>bo", { remap = true, desc = "Close Other Buffers" })
+  vim.keymap.set("n", "<M-l>", "<leader>br", { remap = true, desc = "Close Buffers to the Right" })
   vim.keymap.set("n", "<M-z>", function()
     vim.wo.wrap = not vim.wo.wrap
   end, { desc = "Toggle Wrap" })

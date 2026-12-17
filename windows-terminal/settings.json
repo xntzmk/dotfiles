@@ -69,7 +69,7 @@
             "font":
             {
                 "builtinGlyphs": true,
-                "face": "MonoLisa Variable, Maple Mono NL NF CN",
+                "face": "MonoLisaCode Nerd Font, LXGW WenKai Mono",
                 "size": 10.5,
                 "weight": "normal"
             },
@@ -103,7 +103,7 @@
                 "font":
                 {
                     "builtinGlyphs": true,
-                    "face": "MonoLisa Variable, Maple Mono NL NF CN",
+                    "face": "MonoLisaCode Nerd Font, LXGW WenKai Mono",
                     "size": 10.5,
                     "weight": "normal"
                 },
